@@ -16,12 +16,12 @@ export function getMetaArticles(articlePath: string) {
   metaBlogs.sort(
     (a, b) =>
       parse(b.frontMatter.date, "dd/MM/yyyy", new Date()).getTime() -
-      parse(a.frontMatter.date, "dd/MM/yyyy", new Date()).getTime()
+      parse(a.frontMatter.date, "dd/MM/yyyy", new Date()).getTime(),
   );
   return metaBlogs;
 }
 
-export async function getArticleSlugs(articlePath: string) {
+export function getArticleSlugs(articlePath: string) {
   const files = fs.readdirSync(articlePath);
   return files.map((filename) => ({
     slug: filename.split(".")[0],
@@ -30,10 +30,7 @@ export async function getArticleSlugs(articlePath: string) {
 
 export function getArticle(articlePath: string, slug: string) {
   try {
-    const source = fs.readFileSync(
-      path.join(articlePath, (slug + ".mdx") as string),
-      "utf8"
-    );
+    const source = fs.readFileSync(path.join(articlePath, `${slug}.mdx`), "utf8");
     return source;
   } catch (err) {
     return err;
@@ -42,13 +39,10 @@ export function getArticle(articlePath: string, slug: string) {
 
 export function getArticleMeta(articlePath: string, slug: string) {
   try {
-    const source = fs.readFileSync(
-      path.join(articlePath, (slug + ".mdx") as string),
-      "utf8"
-    );
+    const source = fs.readFileSync(path.join(articlePath, `${slug}.mdx`), "utf8");
     const { data: frontMatter } = matter(source);
     return frontMatter;
-  } catch (err) {
+  } catch {
     return undefined;
   }
 }

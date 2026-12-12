@@ -21,7 +21,7 @@ function renderBoard(
   context: CanvasRenderingContext2D | null,
   ROW: number,
   COLUMN: number,
-  theme: string | undefined
+  theme: string | undefined,
 ) {
   if (!board || !context) return;
   const alive = theme === "dark" ? "#1B262C" : "#F1F0E8";
@@ -150,9 +150,9 @@ function GameOfLifeBanner() {
 
   return (
     <div className="relative">
-      <div className="absolute flex flex-row p-2 rounded-br-md bg-pampas text-martinique dark:bg-blackPearl dark:text-pampas">
+      <div className="absolute flex flex-row rounded-br-md bg-pampas p-2 text-martinique dark:bg-blackPearl dark:text-pampas">
         <div
-          className={`flex flex-row gap-3 overflow-hidden duration-200 transition-[width] ${
+          className={`flex flex-row gap-3 overflow-hidden transition-[width] duration-200 ${
             isOptionOpen ? "w-[130px]" : "w-0"
           }`}
         >
@@ -188,9 +188,7 @@ function GameOfLifeBanner() {
           </Link>
         </div>
         <button
-          className={`dark:text-nepal text-tabasco ${
-            isOptionOpen ? "ml-3" : "ml-0"
-          }`}
+          className={`text-tabasco dark:text-nepal ${isOptionOpen ? "ml-3" : "ml-0"}`}
           onClick={() => setOptionOpen((prev) => !prev)}
         >
           <IoIosArrowForward
@@ -242,7 +240,7 @@ function GameOfLifeBanner() {
         width={WIDTH}
         height={HEIGHT}
         ref={canvasRef}
-      ></canvas>
+      />
     </div>
   );
 }

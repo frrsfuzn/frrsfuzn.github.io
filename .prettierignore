@@ -1,0 +1,8 @@
+.next/
+build/
+coverage/
+node_modules/
+out/
+package-lock.json
+next-env.d.ts
+src/mdx/

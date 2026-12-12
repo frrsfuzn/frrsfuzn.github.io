@@ -4,36 +4,36 @@ import Head from "next/head";
 import Link from "next/link";
 import { IoIosArrowBack } from "react-icons/io";
 import MDXContainer from "@/components/MDXContainer";
-import {parse, format} from 'date-fns';
-import { notFound } from 'next/navigation'
+import { parse, format } from "date-fns";
+import { notFound } from "next/navigation";
 import { getArticle, getArticleMeta, getArticleSlugs } from "@/utils/mdx";
 
 type MetadataProps = {
   params: Promise<{ slug: string }>;
-}
+};
 
 export async function generateMetadata({ params }: MetadataProps) {
   try {
     const { slug } = await params;
-    const metadata = getArticleMeta('./src/mdx/blogs', slug);
+    const metadata = getArticleMeta("./src/mdx/blogs", slug);
     return {
       title: metadata?.title,
-      description: metadata?.description
-    }
-  } catch (err) {
-    notFound();
+      description: metadata?.description,
+    };
+  } catch {
+    return notFound();
   }
 }
 
-export async function generateStaticParams() {
-  const result = getArticleSlugs('./src/mdx/blogs');
+export function generateStaticParams() {
+  const result = getArticleSlugs("./src/mdx/blogs");
   return result;
 }
 
 async function ArticlePage({ params }: MetadataProps) {
   try {
     const { slug } = await params;
-    const source = getArticle('./src/mdx/blogs', slug);
+    const source = getArticle("./src/mdx/blogs", slug);
     const { content, frontmatter } = await compileMDX<{
       title: string;
       date: string;
@@ -46,23 +46,21 @@ async function ArticlePage({ params }: MetadataProps) {
     });
     const parsedDate = parse(frontmatter.date, "dd/MM/yyyy", new Date());
     const formattedDate = format(parsedDate, "dd MMMM yyyy");
-  
+
     return (
-      <div className="max-w-screen-lg md:px-10 mx-auto">
+      <div className="mx-auto max-w-screen-lg md:px-10">
         <Head>
           <title>{frontmatter.title}</title>
         </Head>
-        <div className="sticky top-0 px-5 flex w-full h-20 items-center justify-between text-martinique dark:bg-blackPearl bg-pampas">
+        <div className="sticky top-0 flex h-20 w-full items-center justify-between bg-pampas px-5 text-martinique dark:bg-blackPearl">
           <Link href="/blogs">
             <IoIosArrowBack className="text-xl dark:text-arcticParadise" />
           </Link>
-          <h3 className="ml-3 text-2xl dark:text-arcticParadise truncate">
-            Blogs
-          </h3>
+          <h3 className="ml-3 truncate text-2xl dark:text-arcticParadise">Blogs</h3>
         </div>
         <div>
-          <div className="flex flex-col justify-center items-center mb-5 px-2">
-            <h1 className="text-2xl lg:text-3xl font-bold">{frontmatter.title}</h1>
+          <div className="mb-5 flex flex-col items-center justify-center px-2">
+            <h1 className="text-2xl font-bold lg:text-3xl">{frontmatter.title}</h1>
             <label className="text-sm">{formattedDate}</label>
           </div>
           <Image
@@ -70,7 +68,7 @@ async function ArticlePage({ params }: MetadataProps) {
             width={1280}
             height={480}
             unoptimized
-            style={{ objectFit: 'cover', aspectRatio: '8 / 3' }}
+            style={{ objectFit: "cover", aspectRatio: "8 / 3" }}
             className="mb-5"
             alt="blog"
           />
@@ -78,10 +76,9 @@ async function ArticlePage({ params }: MetadataProps) {
         </div>
       </div>
     );
-  } catch(err) {
-    notFound();
+  } catch {
+    return notFound();
   }
- 
 }
 
 export default ArticlePage;

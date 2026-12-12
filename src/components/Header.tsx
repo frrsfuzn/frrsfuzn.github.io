@@ -3,12 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  AiFillGithub,
-  AiFillLinkedin,
-  AiFillInstagram,
-  AiFillTwitterSquare,
-} from "react-icons/ai";
+import { AiFillGithub, AiFillLinkedin } from "react-icons/ai";
 import { FaSun, FaMoon } from "react-icons/fa";
 import { useTheme } from "next-themes";
 import GameOfLifeBannerV2 from "./GameOfLifeBannerV2";
@@ -19,74 +14,57 @@ function Header() {
   useEffect(() => setLoaded(true), []);
 
   return (
-    <header className="lg:w-2/5 lg:sticky top-0 max-h-screen  flex flex-col justify-between max-lg:mb-20 overflow-y-auto">
+    <header className="top-0 flex max-h-screen flex-col justify-between overflow-y-auto max-lg:mb-20 lg:sticky lg:w-2/5">
       <div className="lg:h-screen">
         <div className="mb-3 lg:mt-20">
-          <div className="w-full h-60 overflow-hidden">
+          <div className="h-60 w-full overflow-hidden">
             <GameOfLifeBannerV2 />
           </div>
-          <div className="flex relative h-16 mb-5 pr-10 justify-end items-center">
-            <div className="w-28 h-28 xl:w-32 xl:h-32 rounded-full bg-zinc-500 absolute left-5 xl:left-10 -top-12 xl:-top-16 overflow-hidden">
-              <Image
-                alt="profile"
-                src="/images/profile.jpg"
-                width={300}
-                height={300}
-              />
+          <div className="relative mb-5 flex h-16 items-center justify-end pr-10">
+            <div className="absolute -top-12 left-5 h-28 w-28 overflow-hidden rounded-full bg-zinc-500 xl:-top-16 xl:left-10 xl:h-32 xl:w-32">
+              <Image alt="profile" src="/images/profile.jpg" width={300} height={300} />
             </div>
             <div className="flex flex-row justify-between">
               <button
-                onClick={() =>
-                  theme == "dark" ? setTheme("light") : setTheme("dark")
-                }
-                className="flex mr-2 text-xl bg-blackPearl text-pampas dark:bg-pampas dark:text-blackPearl rounded-full w-10 h-10 justify-center items-center"
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                className="mr-2 flex h-10 w-10 items-center justify-center rounded-full bg-blackPearl text-xl text-pampas dark:bg-pampas dark:text-blackPearl"
               >
-                {loaded ? theme === "dark" ? <FaSun /> : <FaMoon /> : null}
+                {loaded && (theme === "dark" ? <FaSun /> : <FaMoon />)}
               </button>
               <Link
                 href="https://www.linkedin.com/in/mochfarrasfauzan/"
                 target="_blank"
-                className="dark:bg-seashellCove bg-nepal text-pampas hover:drop-shadow-md hover:font-semibold rounded-3xl h-10 w-32 px-3 flex justify-evenly items-center"
+                className="flex h-10 w-32 items-center justify-evenly rounded-3xl bg-nepal px-3 text-pampas hover:font-semibold hover:drop-shadow-md dark:bg-seashellCove"
               >
-                <AiFillLinkedin className="text-xl mr-1" />
+                <AiFillLinkedin className="mr-1 text-xl" />
                 <span className="text-lg">Connect</span>
               </Link>
             </div>
           </div>
           <div className="px-5">
-            <h1 className="text-4xl dark:text-arcticParadise text-tabasco font-bold mb-5">
+            <h1 className="mb-5 text-4xl font-bold text-tabasco dark:text-arcticParadise">
               Mochamad Farras Fauzan
             </h1>
             <p className="">
-              a Software Engineer who interested in Frontend Technology.
-              Experienced in ReactJS, React Native, NextJS, JavaScript,
-              TypeScript, ReasonML, GraphQL, Redux, CSS.
+              a Software Engineer who interested in Frontend Technology. Experienced in ReactJS,
+              React Native, NextJS, JavaScript, TypeScript, ReasonML, GraphQL, Redux, CSS.
             </p>
           </div>
         </div>
-        <div className="flex flex-col px-5 mb-4 max-lg:hidden">
-          <Link
-            className="dark:text-arcticParadise text-tabasco hover:font-bold"
-            href="#about"
-          >
+        <div className="mb-4 flex flex-col px-5 max-lg:hidden">
+          <Link className="text-tabasco hover:font-bold dark:text-arcticParadise" href="#about">
             About
           </Link>
           <Link
-            className="dark:text-arcticParadise text-tabasco hover:font-bold"
+            className="text-tabasco hover:font-bold dark:text-arcticParadise"
             href="#experiences"
           >
             Experiences
           </Link>
-          <Link
-            className="dark:text-arcticParadise text-tabasco hover:font-bold"
-            href="#blogs"
-          >
+          <Link className="text-tabasco hover:font-bold dark:text-arcticParadise" href="#blogs">
             Blogs
           </Link>
-          <Link
-            className="dark:text-arcticParadise text-tabasco hover:font-bold"
-            href="#projects"
-          >
+          <Link className="text-tabasco hover:font-bold dark:text-arcticParadise" href="#projects">
             Projects
           </Link>
         </div>
@@ -94,15 +72,12 @@ function Header() {
           <ul className="flex items-center">
             <li className="mr-4">
               <Link href="https://github.com/frrsfuzn" target="_blank">
-                <AiFillGithub className="text-3xl dark:text-blueSplash text-nepal" />
+                <AiFillGithub className="text-3xl text-nepal dark:text-blueSplash" />
               </Link>
             </li>
             <li className="mr-4">
-              <Link
-                href="https://www.linkedin.com/in/mochfarrasfauzan/"
-                target="_blank"
-              >
-                <AiFillLinkedin className="text-3xl dark:text-blueSplash text-nepal" />
+              <Link href="https://www.linkedin.com/in/mochfarrasfauzan/" target="_blank">
+                <AiFillLinkedin className="text-3xl text-nepal dark:text-blueSplash" />
               </Link>
             </li>
           </ul>

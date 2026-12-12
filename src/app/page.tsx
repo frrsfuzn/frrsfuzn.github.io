@@ -8,7 +8,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { parse } from "date-fns";
-import { Metadata } from "next";
+import { type Metadata } from "next";
 
 /*
   TODOS:
@@ -17,9 +17,9 @@ import { Metadata } from "next";
 */
 
 export const metadata: Metadata = {
-  title: 'Mochamad Farras Fauzan',
-  description: 'a sanctuary for the outpouring of my thoughts'
-}
+  title: "Mochamad Farras Fauzan",
+  description: "a sanctuary for the outpouring of my thoughts",
+};
 
 function getBlogs() {
   const files = fs.readdirSync("./src/mdx/blogs");
@@ -34,7 +34,7 @@ function getBlogs() {
   metaBlogs.sort(
     (a, b) =>
       parse(b.frontMatter.date, "dd/MM/yyyy", new Date()).getTime() -
-      parse(a.frontMatter.date, "dd/MM/yyyy", new Date()).getTime()
+      parse(a.frontMatter.date, "dd/MM/yyyy", new Date()).getTime(),
   );
   return metaBlogs.slice(0, 3);
 }
@@ -52,7 +52,7 @@ function getProjects() {
   metaProjects.sort(
     (a, b) =>
       parse(b.frontMatter.date, "dd/MM/yyyy", new Date()).getTime() -
-      parse(a.frontMatter.date, "dd/MM/yyyy", new Date()).getTime()
+      parse(a.frontMatter.date, "dd/MM/yyyy", new Date()).getTime(),
   );
   return metaProjects.slice(0, 3);
 }
@@ -61,22 +61,21 @@ export default function Home() {
   const metaBlogs = getBlogs();
   const metaProjects = getProjects();
   return (
-    <div className="container md:px-10 mx-auto">
-      <div className="lg:flex lg:justify-between lg:gap-12 min-lg:px-5">
+    <div className="container mx-auto md:px-10">
+      <div className="min-lg:px-5 lg:flex lg:justify-between lg:gap-12">
         <Header />
-        <main className="lg:w-3/5 lg:pt-20 max-lg:px-10">
+        <main className="max-lg:px-10 lg:w-3/5 lg:pt-20">
           <Section id="about">
-            <h2 className="text-3xl mb-5">About</h2>
+            <h2 className="mb-5 text-3xl">About</h2>
             <p>
-              Hi! I&apos;m Farras! A dedicated Software Engineer with a keen
-              interest and expertise in Frontend Technologies. Proficient in
-              utilizing a range of tools and frameworks, including ReactJS,
-              React Native, NextJS, JavaScript, TypeScript, ReasonML, GraphQL,
+              Hi! I&apos;m Farras! A dedicated Software Engineer with a keen interest and expertise
+              in Frontend Technologies. Proficient in utilizing a range of tools and frameworks,
+              including ReactJS, React Native, NextJS, JavaScript, TypeScript, ReasonML, GraphQL,
               Redux, and CSS.
             </p>
           </Section>
           <Section id="experiences">
-            <h2 className="text-3xl mb-5">Experiences</h2>
+            <h2 className="mb-5 text-3xl">Experiences</h2>
             <Timeline
               data={[
                 {
@@ -120,12 +119,9 @@ export default function Home() {
             />
           </Section>
           <Section id="blogs">
-            <div className="flex justify-between items-center mb-5">
+            <div className="mb-5 flex items-center justify-between">
               <h2 className="text-3xl">Blogs</h2>
-              <Link
-                href={"/blogs"}
-                className="dark:text-arcticParadise text-tabasco"
-              >
+              <Link href={"/blogs"} className="text-tabasco dark:text-arcticParadise">
                 See more
               </Link>
             </div>
@@ -143,12 +139,9 @@ export default function Home() {
             </div>
           </Section>
           <Section id="projects">
-            <div className="flex justify-between items-center mb-5">
+            <div className="mb-5 flex items-center justify-between">
               <h2 className="text-3xl">Projects</h2>
-              <Link
-                href={"/projects"}
-                className="dark:text-arcticParadise text-tabasco"
-              >
+              <Link href={"/projects"} className="text-tabasco dark:text-arcticParadise">
                 See more
               </Link>
             </div>
@@ -166,7 +159,7 @@ export default function Home() {
             </div>
           </Section>
         </main>
-        <div className="sticky flex lg:hidden justify-center gap-7 items-center bg-pampas/30 border-casper border-2 bottom-5 w-11/12 m-auto h-10 rounded-full backdrop-blur-sm shadow-md">
+        <div className="sticky bottom-5 m-auto flex h-10 w-11/12 items-center justify-center gap-7 rounded-full border-2 border-casper bg-pampas/30 shadow-md backdrop-blur-sm lg:hidden">
           <Link href="#about">About</Link>
           <Link href="#experiences">Experiences</Link>
           <Link href="#blogs">Blogs</Link>

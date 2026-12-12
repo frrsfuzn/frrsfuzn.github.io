@@ -13,29 +13,27 @@ interface TimelineProps {
 
 function Timeline({ data }: TimelineProps) {
   return (
-    <ol className="relative border-s dark:border-pampas border-martinique ">
+    <ol className="relative border-s border-martinique dark:border-pampas">
       {data?.map((timeline) => (
         <li key={timeline.date} className="mb-10 ms-4">
-          <div className="absolute w-3 h-3 dark:bg-pampas bg-apricot rounded-full mt-1.5 -start-1.5"></div>
-          <time className="mb-1 text-sm dark:text-blueSplash text-martinique font-normal leading-none ">
+          <div className="absolute -start-1.5 mt-1.5 h-3 w-3 rounded-full bg-apricot dark:bg-pampas" />
+          <time className="mb-1 text-sm font-normal leading-none text-martinique dark:text-blueSplash">
             {timeline.date}
           </time>
-          <h3 className="text-lg font-semibold dark:text-arcticParadise text-tabasco">
+          <h3 className="text-lg font-semibold text-tabasco dark:text-arcticParadise">
             {timeline.title}
           </h3>
-          <div className="flex flex-wrap gap-1 w-3/4">
+          <div className="flex w-3/4 flex-wrap gap-1">
             {timeline.tags?.map((tag) => (
               <label
                 key={tag}
-                className="dark:bg-seashellCove bg-nepal p-0.5 text-sm dark:text-arcticParadise text-martinique rounded-md whitespace-nowrap"
+                className="whitespace-nowrap rounded-md bg-nepal p-0.5 text-sm text-martinique dark:bg-seashellCove dark:text-arcticParadise"
               >
                 {tag}
               </label>
             ))}
           </div>
-          <p className="mt-2 mb-4 text-base font-normal">
-            {timeline.description}
-          </p>
+          <p className="mb-4 mt-2 text-base font-normal">{timeline.description}</p>
         </li>
       ))}
     </ol>

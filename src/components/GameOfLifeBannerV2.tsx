@@ -166,11 +166,7 @@ type Simulation = {
   current: 0 | 1;
 };
 
-function compileShader(
-  gl: WebGL2RenderingContext,
-  type: number,
-  source: string,
-) {
+function compileShader(gl: WebGL2RenderingContext, type: number, source: string) {
   const shader = gl.createShader(type);
   if (!shader) {
     throw new Error("Unable to create WebGL shader.");
@@ -188,16 +184,9 @@ function compileShader(
   return shader;
 }
 
-function createProgram(
-  gl: WebGL2RenderingContext,
-  fragmentShaderSource: string,
-) {
+function createProgram(gl: WebGL2RenderingContext, fragmentShaderSource: string) {
   const vertexShader = compileShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
-  const fragmentShader = compileShader(
-    gl,
-    gl.FRAGMENT_SHADER,
-    fragmentShaderSource,
-  );
+  const fragmentShader = compileShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
   const program = gl.createProgram();
 
   if (!program) {
@@ -221,11 +210,7 @@ function createProgram(
   return program;
 }
 
-function getUniform(
-  gl: WebGL2RenderingContext,
-  program: WebGLProgram,
-  name: string,
-) {
+function getUniform(gl: WebGL2RenderingContext, program: WebGLProgram, name: string) {
   const location = gl.getUniformLocation(program, name);
   if (location === null) {
     throw new Error(`Missing WebGL uniform: ${name}`);
@@ -259,23 +244,14 @@ function createStateTexture(gl: WebGL2RenderingContext) {
   return texture;
 }
 
-function createStateFramebuffer(
-  gl: WebGL2RenderingContext,
-  texture: WebGLTexture,
-) {
+function createStateFramebuffer(gl: WebGL2RenderingContext, texture: WebGLTexture) {
   const framebuffer = gl.createFramebuffer();
   if (!framebuffer) {
     throw new Error("Unable to create WebGL framebuffer.");
   }
 
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-  gl.framebufferTexture2D(
-    gl.FRAMEBUFFER,
-    gl.COLOR_ATTACHMENT0,
-    gl.TEXTURE_2D,
-    texture,
-    0,
-  );
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
 
   if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
     throw new Error("WebGL framebuffer is incomplete.");
@@ -289,10 +265,7 @@ function createSimulation(gl: WebGL2RenderingContext): Simulation {
   const editProgram = createProgram(gl, editShaderSource);
   const renderProgram = createProgram(gl, renderShaderSource);
   const vertexArray = gl.createVertexArray();
-  const textures = [createStateTexture(gl), createStateTexture(gl)] as [
-    WebGLTexture,
-    WebGLTexture,
-  ];
+  const textures = [createStateTexture(gl), createStateTexture(gl)] as [WebGLTexture, WebGLTexture];
 
   if (!vertexArray) {
     throw new Error("Unable to create WebGL vertex array.");
@@ -330,9 +303,8 @@ function createSimulation(gl: WebGL2RenderingContext): Simulation {
   };
 }
 
-function drawFullscreen(simulation: Simulation, program: WebGLProgram) {
+function drawFullscreen(simulation: Simulation) {
   const { gl } = simulation;
-  gl.useProgram(program);
   gl.bindVertexArray(simulation.vertexArray);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
@@ -347,8 +319,7 @@ function stepSimulation(simulation: Simulation) {
   gl.bindTexture(gl.TEXTURE_2D, simulation.textures[current]);
   gl.useProgram(simulation.stepProgram);
   gl.uniform1i(simulation.uniforms.stepState, 0);
-  gl.bindVertexArray(simulation.vertexArray);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  drawFullscreen(simulation);
 
   simulation.current = next;
 }
@@ -368,20 +339,11 @@ function editSimulation(
   gl.bindTexture(gl.TEXTURE_2D, simulation.textures[current]);
   gl.useProgram(simulation.editProgram);
   gl.uniform1i(simulation.uniforms.editState, 0);
-  gl.uniform2i(
-    simulation.uniforms.editLineStart,
-    lineStart?.[0] ?? -1,
-    lineStart?.[1] ?? -1,
-  );
-  gl.uniform2i(
-    simulation.uniforms.editLineEnd,
-    lineEnd?.[0] ?? -1,
-    lineEnd?.[1] ?? -1,
-  );
+  gl.uniform2i(simulation.uniforms.editLineStart, lineStart?.[0] ?? -1, lineStart?.[1] ?? -1);
+  gl.uniform2i(simulation.uniforms.editLineEnd, lineEnd?.[0] ?? -1, lineEnd?.[1] ?? -1);
   gl.uniform1i(simulation.uniforms.editMode, mode);
   gl.uniform1f(simulation.uniforms.editSeed, Math.random() * 1000);
-  gl.bindVertexArray(simulation.vertexArray);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  drawFullscreen(simulation);
 
   simulation.current = next;
 }
@@ -404,8 +366,7 @@ function renderSimulation(simulation: Simulation, isDark: boolean) {
   gl.uniform4fv(simulation.uniforms.renderAliveColor, aliveColor);
   gl.uniform4fv(simulation.uniforms.renderDeadColor, deadColor);
   gl.uniform1f(simulation.uniforms.renderCellSize, CELL_SIZE);
-  gl.bindVertexArray(simulation.vertexArray);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  drawFullscreen(simulation);
 }
 
 function disposeSimulation(simulation: Simulation) {
@@ -473,10 +434,7 @@ function GameOfLifeBannerV2() {
     try {
       simulation = createSimulation(gl);
     } catch (error) {
-      console.error(
-        "Unable to initialize the WebGL Game of Life banner.",
-        error,
-      );
+      console.error("Unable to initialize the WebGL Game of Life banner.", error);
       setUseFallback(true);
       return;
     }
@@ -528,7 +486,9 @@ function GameOfLifeBannerV2() {
 
   function stepOnce() {
     const simulation = simulationRef.current;
-    if (!simulation) return;
+    if (!simulation) {
+      return;
+    }
 
     stepSimulation(simulation);
     lastStepRef.current = performance.now();
@@ -606,9 +566,9 @@ function GameOfLifeBannerV2() {
 
   return (
     <div className="relative">
-      <div className="absolute flex flex-row p-2 rounded-br-md bg-pampas text-martinique dark:bg-blackPearl dark:text-pampas">
+      <div className="absolute flex flex-row rounded-br-md bg-pampas p-2 text-martinique dark:bg-blackPearl dark:text-pampas">
         <div
-          className={`flex flex-row gap-3 overflow-hidden duration-200 transition-[width] ${
+          className={`flex flex-row gap-3 overflow-hidden transition-[width] duration-200 ${
             isOptionOpen ? "w-[130px]" : "w-0"
           }`}
         >
@@ -619,21 +579,13 @@ function GameOfLifeBannerV2() {
           >
             {isPlaying ? <FaPause /> : <FaPlay />}
           </button>
-          <button
-            type="button"
-            aria-label="Advance one generation"
-            onClick={stepOnce}
-          >
+          <button type="button" aria-label="Advance one generation" onClick={stepOnce}>
             <FaStepForward />
           </button>
           <button type="button" aria-label="Clear simulation" onClick={clear}>
             <FaTrash />
           </button>
-          <button
-            type="button"
-            aria-label="Randomize simulation"
-            onClick={randomize}
-          >
+          <button type="button" aria-label="Randomize simulation" onClick={randomize}>
             <FaDiceFive />
           </button>
           <Link
@@ -648,9 +600,7 @@ function GameOfLifeBannerV2() {
         <button
           type="button"
           aria-label={isOptionOpen ? "Hide controls" : "Show controls"}
-          className={`dark:text-nepal text-tabasco ${
-            isOptionOpen ? "ml-3" : "ml-0"
-          }`}
+          className={`text-tabasco dark:text-nepal ${isOptionOpen ? "ml-3" : "ml-0"}`}
           onClick={() => setOptionOpen((open) => !open)}
         >
           <IoIosArrowForward
