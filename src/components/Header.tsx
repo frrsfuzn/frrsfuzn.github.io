@@ -11,7 +11,7 @@ import {
 } from "react-icons/ai";
 import { FaSun, FaMoon } from "react-icons/fa";
 import { useTheme } from "next-themes";
-import GameOfLifeBanner from "./GameOfLifeBanner";
+import GameOfLifeBannerV2 from "./GameOfLifeBannerV2";
 
 function Header() {
   const { theme, setTheme } = useTheme();
@@ -23,7 +23,7 @@ function Header() {
       <div className="lg:h-screen">
         <div className="mb-3 lg:mt-20">
           <div className="w-full h-60 overflow-hidden">
-            <GameOfLifeBanner />
+            <GameOfLifeBannerV2 />
           </div>
           <div className="flex relative h-16 mb-5 pr-10 justify-end items-center">
             <div className="w-28 h-28 xl:w-32 xl:h-32 rounded-full bg-zinc-500 absolute left-5 xl:left-10 -top-12 xl:-top-16 overflow-hidden">
@@ -98,7 +98,10 @@ function Header() {
               </Link>
             </li>
             <li className="mr-4">
-              <Link href="https://www.linkedin.com/in/mochfarrasfauzan/" target="_blank">
+              <Link
+                href="https://www.linkedin.com/in/mochfarrasfauzan/"
+                target="_blank"
+              >
                 <AiFillLinkedin className="text-3xl dark:text-blueSplash text-nepal" />
               </Link>
             </li>
