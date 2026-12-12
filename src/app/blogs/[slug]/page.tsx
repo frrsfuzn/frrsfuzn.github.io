@@ -9,14 +9,13 @@ import { notFound } from 'next/navigation'
 import { getArticle, getArticleMeta, getArticleSlugs } from "@/utils/mdx";
 
 type MetadataProps = {
-  params: {
-    slug: string;
-  }
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: MetadataProps) {
   try {
-    const metadata = getArticleMeta('./src/mdx/blogs', params.slug);
+    const { slug } = await params;
+    const metadata = getArticleMeta('./src/mdx/blogs', slug);
     return {
       title: metadata?.title,
       description: metadata?.description
@@ -31,9 +30,10 @@ export async function generateStaticParams() {
   return result;
 }
 
-async function ArticlePage({ params }: { params: { slug: string } }) {
+async function ArticlePage({ params }: MetadataProps) {
   try {
-    const source = getArticle('./src/mdx/blogs', params.slug);
+    const { slug } = await params;
+    const source = getArticle('./src/mdx/blogs', slug);
     const { content, frontmatter } = await compileMDX<{
       title: string;
       date: string;
