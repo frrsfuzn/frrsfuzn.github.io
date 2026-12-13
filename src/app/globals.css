@@ -27,6 +27,34 @@ html {
   pointer-events: none;
 }
 
+@media (max-width: 639px) {
+  html[data-reader-text-size="small"] .article-reading-content {
+    font-size: 0.8125rem;
+  }
+
+  html[data-reader-text-size="medium"] .article-reading-content {
+    font-size: 0.875rem;
+  }
+
+  html[data-reader-text-size="large"] .article-reading-content {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 640px) {
+  html[data-reader-text-size="small"] .article-reading-content {
+    font-size: 0.9375rem;
+  }
+
+  html[data-reader-text-size="medium"] .article-reading-content {
+    font-size: 1rem;
+  }
+
+  html[data-reader-text-size="large"] .article-reading-content {
+    font-size: 1.125rem;
+  }
+}
+
 html[data-toc-open="true"] .article-toc-header {
   max-width: 79rem;
 }

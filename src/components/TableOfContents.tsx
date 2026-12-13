@@ -96,17 +96,28 @@ function TableOfContents({ headings, onNavigate }: TableOfContentsProps) {
 
   useEffect(() => {
     let animationFrame = 0;
+    const activationOffset = 112;
 
     function updateActiveHeading() {
       let currentId = headings[0]?.id ?? "";
+      const lastHeading = headings[headings.length - 1];
+      const viewportBottom = window.scrollY + window.innerHeight;
+      const isAtPageBottom = viewportBottom >= document.documentElement.scrollHeight - 2;
 
-      headings.forEach((heading) => {
+      if (isAtPageBottom && lastHeading) {
+        setActiveId(lastHeading.id);
+        return;
+      }
+
+      for (const heading of headings) {
         const element = document.getElementById(heading.id);
 
-        if (element && element.getBoundingClientRect().top <= 112) {
+        if (element && element.getBoundingClientRect().top <= activationOffset) {
           currentId = heading.id;
+        } else if (element) {
+          break;
         }
-      });
+      }
 
       setActiveId(currentId);
     }
@@ -118,10 +129,12 @@ function TableOfContents({ headings, onNavigate }: TableOfContentsProps) {
 
     updateActiveHeading();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
 
     return () => {
       window.cancelAnimationFrame(animationFrame);
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
     };
   }, [headings]);
 

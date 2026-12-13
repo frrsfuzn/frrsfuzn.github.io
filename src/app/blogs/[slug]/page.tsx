@@ -2,6 +2,7 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import Head from "next/head";
 import ArticleLayout from "@/components/ArticleLayout";
 import MDXContainer from "@/components/MDXContainer";
+import ReaderStateScript from "@/components/ReaderStateScript";
 import { parse, format } from "date-fns";
 import { notFound } from "next/navigation";
 import { getArticle, getArticleMeta, getArticleSlugs } from "@/utils/mdx";
@@ -57,6 +58,7 @@ async function ArticlePage({ params }: MetadataProps) {
         <Head>
           <title>{frontmatter.title}</title>
         </Head>
+        <ReaderStateScript />
         <ArticleLayout
           bannerAlt={`${frontmatter.title} banner`}
           bannerUrl={frontmatter.bannerUrl}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { IoIosArrowBack } from "react-icons/io";
+import ReaderSettings from "@/components/ReaderSettings";
 import TableOfContents from "@/components/TableOfContents";
 import { mobileTocMediaQuery, tocPreferenceKey } from "@/constants/toc";
 import { type TocHeading } from "@/utils/mdx-headings";
@@ -204,6 +205,7 @@ function ArticleLayout({
           </aside>
         </div>
       ) : null}
+      <ReaderSettings />
     </div>
   );
 }
