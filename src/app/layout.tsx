@@ -1,7 +1,9 @@
+/* eslint-disable @next/next/no-sync-scripts -- TOC state must be applied before the first paint. */
 import "./globals.css";
 import type { Metadata } from "next";
 import { Providers } from "./providers";
 import { Inter } from "next/font/google";
+import { getTocInitialStateScriptUrl } from "@/constants/toc";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -14,6 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.className} bg-pampas dark:bg-blackPearl`}>
+        <script src={getTocInitialStateScriptUrl()} />
         <Providers>{children}</Providers>
       </body>
     </html>
