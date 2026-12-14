@@ -2,14 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { GA_MEASUREMENT_ID } from "@/constants/analytics";
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
-  }
-}
+import { trackAnalyticsEvent } from "@/utils/analytics";
 
 function GoogleAnalyticsPageViews() {
   const pathname = usePathname();
@@ -34,23 +27,7 @@ function GoogleAnalyticsPageViews() {
 
     previousPageLocation.current = pageLocation;
 
-    window.dataLayer = window.dataLayer || [];
-    window.gtag =
-      window.gtag ??
-      ((...args: unknown[]) => {
-        window.dataLayer?.push(args);
-      });
-
-    window.dataLayer.push({
-      event: "page_view",
-      page_path: pagePath,
-      page_location: pageLocation,
-      page_title: pageTitle,
-      page_referrer: pageReferrer,
-    });
-
-    window.gtag("event", "page_view", {
-      send_to: GA_MEASUREMENT_ID,
+    trackAnalyticsEvent("page_view", {
       page_path: pagePath,
       page_location: pageLocation,
       page_title: pageTitle,

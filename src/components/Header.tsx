@@ -7,6 +7,37 @@ import { AiFillGithub, AiFillLinkedin } from "react-icons/ai";
 import { FaSun, FaMoon } from "react-icons/fa";
 import { useTheme } from "next-themes";
 import GameOfLifeBannerV2 from "./GameOfLifeBannerV2";
+import { trackAnalyticsEvent } from "@/utils/analytics";
+
+const GITHUB_URL = "https://github.com/frrsfuzn";
+const LINKEDIN_URL = "https://www.linkedin.com/in/mochfarrasfauzan/";
+
+function trackLinkedInConnectClick() {
+  trackAnalyticsEvent("social_click", {
+    platform: "linkedin",
+    link_url: LINKEDIN_URL,
+    link_location: "connect_button",
+    button_text: "Connect",
+  });
+}
+
+function trackGitHubClick() {
+  trackAnalyticsEvent("social_click", {
+    platform: "github",
+    link_url: GITHUB_URL,
+    link_location: "header_icon",
+    button_text: "GitHub",
+  });
+}
+
+function trackLinkedInIconClick() {
+  trackAnalyticsEvent("social_click", {
+    platform: "linkedin",
+    link_url: LINKEDIN_URL,
+    link_location: "header_icon",
+    button_text: "LinkedIn",
+  });
+}
 
 function Header() {
   const { theme, setTheme } = useTheme();
@@ -32,8 +63,9 @@ function Header() {
                 {loaded && (theme === "dark" ? <FaSun /> : <FaMoon />)}
               </button>
               <Link
-                href="https://www.linkedin.com/in/mochfarrasfauzan/"
+                href={LINKEDIN_URL}
                 target="_blank"
+                onClick={trackLinkedInConnectClick}
                 className="flex h-10 w-32 items-center justify-evenly rounded-3xl bg-nepal px-3 text-pampas hover:font-semibold hover:drop-shadow-md dark:bg-seashellCove"
               >
                 <AiFillLinkedin className="mr-1 text-xl" />
@@ -71,12 +103,12 @@ function Header() {
         <div className="px-5">
           <ul className="flex items-center">
             <li className="mr-4">
-              <Link href="https://github.com/frrsfuzn" target="_blank">
+              <Link href={GITHUB_URL} target="_blank" onClick={trackGitHubClick}>
                 <AiFillGithub className="text-3xl text-nepal dark:text-blueSplash" />
               </Link>
             </li>
             <li className="mr-4">
-              <Link href="https://www.linkedin.com/in/mochfarrasfauzan/" target="_blank">
+              <Link href={LINKEDIN_URL} target="_blank" onClick={trackLinkedInIconClick}>
                 <AiFillLinkedin className="text-3xl text-nepal dark:text-blueSplash" />
               </Link>
             </li>
