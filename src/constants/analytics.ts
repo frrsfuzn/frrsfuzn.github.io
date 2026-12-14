@@ -1,0 +1,2 @@
+export const GTM_CONTAINER_ID = "GTM-NL69XW3F";
+export const GA_MEASUREMENT_ID = "G-830NW5XHYR";

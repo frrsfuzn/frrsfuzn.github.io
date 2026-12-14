@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Providers } from "./providers";
 import { Inter } from "next/font/google";
 import { getTocInitialStateScriptUrl } from "@/constants/toc";
+import Analytics from "@/components/Analytics";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.className} bg-pampas dark:bg-blackPearl`}>
+        <Analytics />
         <script src={getTocInitialStateScriptUrl()} />
         <Providers>{children}</Providers>
       </body>
