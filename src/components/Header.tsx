@@ -79,7 +79,7 @@ function Header() {
             </h1>
             <p className="">
               Senior Frontend Developer with 4 years of experience building scalable web
-              applications using React, Next.js, TypeScript, and Node.js.
+              applications using React, Next.js, and TypeScript.js.
             </p>
           </div>
         </div>

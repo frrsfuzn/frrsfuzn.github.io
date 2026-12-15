@@ -116,9 +116,7 @@ export default function Home() {
               Hi! I&apos;m Farras, a Senior Frontend Developer with 4 years of experience building
               scalable web applications. I focus on React, Next.js, TypeScript, and microfrontend
               architecture, with experience creating shared UI libraries, smooth user interactions,
-              automated testing, and clear Storybook documentation. I also work with Node.js and
-              back-end web development, and enjoy leading squads, reviewing code, and making
-              architectural decisions that keep delivery consistent.
+              automated testing, and clear Storybook documentation.
             </p>
           </Section>
           <Section id="experiences">
