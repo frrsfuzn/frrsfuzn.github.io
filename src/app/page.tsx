@@ -57,6 +57,51 @@ function getProjects() {
   return metaProjects.slice(0, 3);
 }
 
+const experiences = [
+  {
+    date: "January 2025 - Present",
+    title: "Senior Frontend Developer at PT. Dans Multi Pro",
+    tags: [
+      "React",
+      "Vite",
+      "Module Federation",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Vitest",
+      "Cypress",
+      "Storybook",
+    ],
+    description:
+      "Architected and implemented a scalable microfrontend architecture for Digital Smart Care (DSC) using React, Vite, and Module Federation. Built and maintained a shared UI and utility library, designed fluid micro-animations with Tailwind CSS and Framer Motion, and established unit and E2E testing with Vitest and Cypress. Standardized UI documentation with Storybook and led a squad through code reviews, architectural decisions, and engineering best practices.",
+  },
+  {
+    date: "January 2023 - January 2025",
+    title: "Frontend Developer at PT. Dans Multi Pro",
+    tags: ["ReactJS", "NextJS", "TypeScript", "Storybook"],
+    description:
+      "Enhanced the file chunking mechanism to make large-file uploads significantly faster, implemented NextJS in the dashboard to improve client performance, and introduced Storybook to the mobile site so developers could preview components easily.",
+  },
+  {
+    date: "January 2022 - November 2022",
+    title: "Frontend Engineer at Ruangguru",
+    tags: ["ReactJS", "NextJS", "ReasonML", "Jenkins"],
+    description:
+      "Developed Skillacademy discovery features with ReactJS, NextJS, and ReasonML, and created an SEO Category Tree that increased organic search from under 5% to over 10%. Improved content updates via Jenkins, reducing asset adjustment time to under 0.5 days and homepage asset updates from 1 man-week to 0.2 man-week, and helped plan and build Skillacademy Gamification.",
+  },
+  {
+    date: "September 2021 - January 2022",
+    title: "Frontend Engineer at Siklus",
+    tags: ["ReactJS", "NextJS", "TypeScript", "Material UI"],
+    description:
+      "Built the user interface for internal tools using ReactJS, NextJS, TypeScript, and Material UI.",
+  },
+  {
+    date: "May 2021 - September 2021",
+    title: "Frontend Engineer at Yayasan Anak Bangsa Bisa",
+    description: "Participated in Generasi GIGIH by Yayasan Anak Bangsa Bisa.",
+  },
+];
+
 export default function Home() {
   const metaBlogs = getBlogs();
   const metaProjects = getProjects();
@@ -68,55 +113,17 @@ export default function Home() {
           <Section id="about">
             <h2 className="mb-5 text-3xl">About</h2>
             <p>
-              Hi! I&apos;m Farras! A dedicated Software Engineer with a keen interest and expertise
-              in Frontend Technologies. Proficient in utilizing a range of tools and frameworks,
-              including ReactJS, React Native, NextJS, JavaScript, TypeScript, ReasonML, GraphQL,
-              Redux, and CSS.
+              Hi! I&apos;m Farras, a Senior Frontend Developer with 4 years of experience building
+              scalable web applications. I focus on React, Next.js, TypeScript, and microfrontend
+              architecture, with experience creating shared UI libraries, smooth user interactions,
+              automated testing, and clear Storybook documentation. I also work with Node.js and
+              back-end web development, and enjoy leading squads, reviewing code, and making
+              architectural decisions that keep delivery consistent.
             </p>
           </Section>
           <Section id="experiences">
             <h2 className="mb-5 text-3xl">Experiences</h2>
-            <Timeline
-              data={[
-                {
-                  date: "January 2023 - Present",
-                  title: "Frontend Developer at PT. Dans Multi Pro",
-                  tags: [
-                    "ReactJS",
-                    "NextJS",
-                    "Typescript",
-                    "Javascript",
-                    "GraphQL",
-                    "Redux",
-                    "Material UI",
-                    "Storybook",
-                  ],
-                  description:
-                    "Enhanced the file chunking mechanism, leading to significantly faster processing when uploading large files. Involved in implementing NextJS to the dashboard to achieve the best performance for our clients. Implement Storybook into the mobile site so that developers can easily preview components",
-                },
-                {
-                  date: "January 2022 - November 2022",
-                  title: "Frontend Engineer at Ruangguru",
-                  tags: [
-                    "ReactJS",
-                    "NextJS",
-                    "React Native",
-                    "ReasonML",
-                    "Typescript",
-                    "Javascript",
-                  ],
-                  description:
-                    "Developed features on Skillacademy's discovery using ReactJS with NextJS framework and programmed it with ReasonML to make it run-time error-free. Involved in creating SEO Category Tree on Skillacademy resulting in increasing organic search from < 5% to > 10%. Involved in improving the speed of changing content on Skillacademy with key values via Jenkins. Increase assets adjustment speed to less than 0.5 days and increase front-end productivity in updating homepage assets from 1 man week to 0.2 man week for modest interface changes on the homepage. Involved in technical planning and development of Skillacademy Gamification project; a reward mechanism using coins as tokens that can be exchanged for prizes. This project predicted gaining more user interest in learning on Skillacademy",
-                },
-                {
-                  date: "September 2021 - December 2021",
-                  title: "Frontend Engineer Intern at Siklus",
-                  tags: ["ReactJS", "NextJS", "Typescript", "Material UI"],
-                  description:
-                    "Responsible for creating user interface of internal tools. Created with React JS with Next JS framework alongside with typescript and use Material UI as UI component.",
-                },
-              ]}
-            />
+            <Timeline data={experiences} />
           </Section>
           <Section id="blogs">
             <div className="mb-5 flex items-center justify-between">
@@ -159,7 +166,7 @@ export default function Home() {
             </div>
           </Section>
         </main>
-        <div className="sticky bottom-5 m-auto flex h-10 w-11/12 items-center justify-center gap-7 rounded-full border-2 border-casper bg-pampas/30 shadow-md backdrop-blur-sm lg:hidden">
+        <div className="sticky bottom-5 mx-auto flex h-10 w-fit max-w-[calc(100%-2.5rem)] items-center gap-4 overflow-x-auto whitespace-nowrap rounded-full border-2 border-casper bg-pampas/30 px-4 text-sm shadow-md backdrop-blur-sm lg:hidden">
           <Link href="#about">About</Link>
           <Link href="#experiences">Experiences</Link>
           <Link href="#blogs">Blogs</Link>

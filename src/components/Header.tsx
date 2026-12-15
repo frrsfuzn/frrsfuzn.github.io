@@ -78,8 +78,8 @@ function Header() {
               Mochamad Farras Fauzan
             </h1>
             <p className="">
-              a Software Engineer who interested in Frontend Technology. Experienced in ReactJS,
-              React Native, NextJS, JavaScript, TypeScript, ReasonML, GraphQL, Redux, CSS.
+              Senior Frontend Developer with 4 years of experience building scalable web
+              applications using React, Next.js, TypeScript, and Node.js.
             </p>
           </div>
         </div>
