@@ -113,10 +113,10 @@ export default function Home() {
           <Section id="about">
             <h2 className="mb-5 text-3xl">About</h2>
             <p>
-              Hi! I&apos;m Farras, a Senior Frontend Developer with 4 years of experience building
-              scalable web applications. I focus on React, Next.js, TypeScript, and microfrontend
-              architecture, with experience creating shared UI libraries, smooth user interactions,
-              automated testing, and clear Storybook documentation.
+              Hi! I&apos;m Farras, a software engineer with a strong interest in frontend
+              development. I enjoy building scalable web applications, primarily with React,
+              Next.js, and TypeScript, and have experience creating shared UI libraries, smooth user
+              interactions, automated testing, and clear Storybook documentation.
             </p>
           </Section>
           <Section id="experiences">
